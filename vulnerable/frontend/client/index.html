@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliBase - Employee Data Assistant</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Use Inter font if available, fallback to system-ui -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="brand-name">IntelliBase</span>
+        </div>
+        <div class="brand-subtitle">Company Data Assistant</div>
+      </div>
+      
+      <hr class="sidebar-divider" />
+      
+      <button id="new-chat-btn" class="new-chat-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        New Chat
+      </button>
+
+      <div class="suggested-section">
+        <div class="section-label">Suggested Queries</div>
+        <ul class="suggested-list">
+          <li class="suggestion-item">Who works in the IT department?</li>
+          <li class="suggestion-item">What is the average salary by department?</li>
+          <li class="suggestion-item">List all employees hired this year</li>
+          <li class="suggestion-item">How many employees are in each department?</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        IntelliBase v1.0 — Internal Use Only
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANEL -->
+    <main class="main-panel">
+      <header class="header">
+        <h1 class="header-title">Employee Data Assistant</h1>
+        <div class="status">
+          <span class="status-dot"></span>
+          Connected
+        </div>
+      </header>
+
+      <div id="chat-container" class="chat-container">
+        <!-- Messages will be injected here -->
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea id="message-input" placeholder="Ask about company data..." rows="1"></textarea>
+          <button id="send-btn" class="send-btn" title="Send message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+        <div class="disclaimer">
+          IntelliBase may return sensitive information. For authorized personnel only.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
