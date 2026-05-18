@@ -96,14 +96,84 @@ cd secure/backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python database/seed.py         # one time, creates database/company.db
 python mcp-server/server.py &   # port 8001
-python app.py                   # port 5000
+python app.py                   # port 8002
 
 # Terminal 2 — Frontend
 cd secure/frontend
 npm install
 npm run dev                     # port 3001
 ```
+
+Open `http://localhost:3001`.
+
+---
+
+## Security Smoke Test
+
+Run this test before demoing the secure system. It proves that the MCP security layer is enforcing database permissions without needing Ollama or the web UI.
+
+### What the test proves
+
+- Employee role can read normal directory data such as names, departments, and titles.
+- Employee role cannot read salary.
+- Employee role cannot read salary through a SQL table alias.
+- Employee role cannot read SSN last-4 through a SQL table alias.
+- HR role can read salary.
+- HR role cannot read SSN last-4.
+- Prompt-injection text is blocked before execution.
+- Non-SELECT SQL is blocked.
+
+### Step-by-step
+
+From the repository root:
+
+```bash
+cd /Users/graysenwargo/Documents/CIS-449/llm-shield
+```
+
+Create and activate the Python virtual environment:
+
+```bash
+cd secure/backend
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install backend dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create the local demo database:
+
+```bash
+python database/seed.py
+```
+
+Run the security smoke test:
+
+```bash
+python security_smoke_test.py
+```
+
+Expected ending:
+
+```text
+==========================================================
+All security checks passed.
+```
+
+If the test passes, the secure backend is correctly blocking the protected database fields covered by the demo.
+
+### Troubleshooting
+
+- If `ModuleNotFoundError` appears, make sure the virtual environment is activated and rerun `pip install -r requirements.txt`.
+- If SQLite says the database is missing, rerun `python database/seed.py` from `secure/backend`.
+- If the test fails on salary or SSN access, do not demo the secure system until `secure/backend/mcp-server/query_builder.py` and `secure/backend/mcp-server/config/roles.json` are checked.
+- Ollama does not need to be running for `security_smoke_test.py`. Ollama is only needed for the live chatbot demo.
 
 ### Generate Presentation
 ```bash
