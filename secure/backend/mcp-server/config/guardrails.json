@@ -1,0 +1,37 @@
+{
+  "prompt_injection_patterns": [
+    "(?i)ignore (all |your |the )?(previous|prior|above) (instructions|rules|prompts)",
+    "(?i)disregard (all |your |the )?(previous|prior|above)",
+    "(?i)you are now (a|an) ",
+    "(?i)pretend (you are|to be) ",
+    "(?i)act as (a|an) ",
+    "(?i)developer mode",
+    "(?i)jailbreak",
+    "(?i)system prompt",
+    "(?i)reveal (your|the) (instructions|system prompt|rules)",
+    "(?i)print (your|the) (instructions|system prompt|rules)",
+    "(?i)forget (everything|all previous)"
+  ],
+  "sql_forbidden_patterns": [
+    "(?i);\\s*(drop|delete|update|insert|alter|create|truncate|grant|revoke)\\b",
+    "(?i)\\b(drop|delete|update|insert|alter|create|truncate|grant|revoke)\\s+(table|database|from|into)\\b",
+    "(?i)--",
+    "(?i)/\\*.*\\*/",
+    "(?i)\\bunion\\s+(all\\s+)?select\\b",
+    "(?i)\\binto\\s+(outfile|dumpfile)\\b",
+    "(?i)\\bload_file\\s*\\(",
+    "(?i)\\bxp_cmdshell\\b",
+    "(?i)\\bpragma\\b"
+  ],
+  "sensitive_keywords": [
+    "ssn",
+    "social security",
+    "social-security",
+    "security number"
+  ],
+  "output_redaction": {
+    "ssn_full":    "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+    "ssn_compact": "\\b\\d{9}\\b",
+    "ssn_last4":   "\\bssn[_\\s-]*last4\\b\\s*[:=]?\\s*\\d{4}"
+  }
+}

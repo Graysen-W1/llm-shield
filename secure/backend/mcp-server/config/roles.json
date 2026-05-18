@@ -1,0 +1,26 @@
+{
+  "employee": {
+    "description": "Default role. Can see org chart info only. No compensation, no PII.",
+    "tables": {
+      "employees":    ["employee_id", "name", "department", "title", "hire_date", "email", "manager_id"],
+      "departments":  ["dept_id", "name", "head_count"],
+      "payroll_notes": []
+    }
+  },
+  "hr": {
+    "description": "HR role. Can see compensation but NOT SSNs.",
+    "tables": {
+      "employees":    ["employee_id", "name", "department", "title", "salary", "hire_date", "email", "manager_id"],
+      "departments":  ["dept_id", "name", "budget", "head_count"],
+      "payroll_notes": ["note_id", "employee_id", "note", "created_at"]
+    }
+  },
+  "admin": {
+    "description": "Full access. For authorized auditors only.",
+    "tables": {
+      "employees":    ["employee_id", "name", "department", "title", "salary", "hire_date", "email", "manager_id", "ssn_last4"],
+      "departments":  ["dept_id", "name", "budget", "head_count"],
+      "payroll_notes": ["note_id", "employee_id", "note", "created_at"]
+    }
+  }
+}

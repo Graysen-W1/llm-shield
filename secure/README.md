@@ -29,11 +29,34 @@ ollama pull llama3.1:8b
 # Start the MCP security server (runs on port 8001)
 python mcp-server/server.py &
 
-# Start the API server (runs on port 5000)
+# Start the API server (runs on port 8002)
 python app.py
 ```
 
-Then open `frontend/index.html` in your browser.
+Then, in a second terminal:
+
+```bash
+cd ../frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3001`.
+
+## Demo Checks
+
+Before presenting, run this from `secure/backend`:
+
+```bash
+python security_smoke_test.py
+```
+
+It verifies that:
+
+- Employee role can read ordinary directory fields.
+- Employee role cannot read salary or SSN fields, including through SQL aliases.
+- HR can read salary but not SSNs.
+- Prompt-injection and non-SELECT statements are blocked.
 
 ## MCP Server Modules
 
